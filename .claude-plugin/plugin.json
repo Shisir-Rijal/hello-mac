@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "hello-mac",
+  "version": "0.1.0",
+  "description": "Set up a brand new Mac by just talking to Claude. Dev environment, apps and Windows-switcher fixes, one yes or no at a time.",
+  "author": {
+    "name": "Shisir Rijal",
+    "url": "https://github.com/Shisir-Rijal"
+  },
+  "homepage": "https://github.com/Shisir-Rijal/hello-mac",
+  "repository": "https://github.com/Shisir-Rijal/hello-mac",
+  "license": "MIT",
+  "keywords": ["macos", "setup", "onboarding", "homebrew", "dotfiles", "developer-environment", "windows-to-mac"]
+}

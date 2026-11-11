@@ -1,0 +1,66 @@
+# Tweaks catalog
+
+Grouped by the problem people describe. "Verified" means tested on macOS 26 (Tahoe). `-g` is the global domain.
+
+## Input
+
+| Problem | Do | Undo | Notes |
+|---|---|---|---|
+| "I have to press hard to click / right click is awkward" | Tap to click: `defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true`, same for `com.apple.driver.AppleBluetoothMultitouch.trackpad`, `defaults write -g com.apple.mouse.tapBehavior -int 1`, `defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1`. Light click: `defaults write com.apple.AppleMultitouchTrackpad FirstClickThreshold -int 0` and `SecondClickThreshold -int 0` | set `Clicking` false, delete thresholds | Two-finger tap is then right click anywhere. May need logout. Verified. |
+| "Mouse scrolls the wrong way" | Install LinearMouse (`linearmouse`) to reverse only the mouse | uninstall | System setting flips trackpad too. Most people like natural scrolling on the trackpad. |
+
+## Windows
+
+| Problem | Do | Undo | Notes |
+|---|---|---|---|
+| "Alt+Tab shows apps, not windows" | AltTab (`alt-tab`), Option+Tab | uninstall | Permissions + onboarding fix, see install-app notes. |
+| "I want taskbar-like previews" | DockDoor (`dockdoor`) | uninstall | Needs Screen Recording. |
+| "Double click on title bar minimizes" | `defaults write -g AppleActionOnDoubleClick -string Fill` | `defaults delete -g AppleActionOnDoubleClick` | Verified. |
+| "Windows open too small" | Explain: apps remember size, maximize once. Shortcut via Rectangle Ctrl+Option+Enter or double click title bar | | Auto-maximize every window needs Hammerspoon; only if they insist. |
+| "Snap windows like Win+Arrow" | Built in: Fn+Ctrl+Arrows, or Rectangle | | Don't remap to Option+Arrows (breaks word jumping). |
+
+## Finder
+
+| Problem | Do | Undo |
+|---|---|---|
+| "Feels nothing like Explorer" | `defaults write com.apple.finder FXPreferredViewStyle -string Nlsv`, `ShowPathbar -bool true`, `ShowStatusBar -bool true`, `_FXSortFoldersFirst -bool true`, `NewWindowTarget -string PfHm`; `killall Finder` | delete the keys |
+| "I can't see file extensions" | `defaults write -g AppleShowAllExtensions -bool true`, `defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false` | delete |
+| "Hidden files (.env, .git)" | Shortcut Cmd+Shift+. toggles. Permanent: `defaults write com.apple.finder AppleShowAllFiles -bool true` | delete |
+| "No cut and paste for files" | Cmd+C then Cmd+Option+V moves. Or Command X from the App Store. | |
+
+## Screenshots
+
+| Problem | Do | Notes |
+|---|---|---|
+| "I want Win+Shift+S" | Shottr (`shottr`), hotkey Option+Shift+S, copy to clipboard + show window, save only on Cmd+S | Not Cmd+Shift+S (collides with Save As). Built-in alternative: Cmd+Shift+4 with the floating thumbnail (right click it for options). |
+| "Screenshots clutter my desktop" | `mkdir -p ~/Pictures/Screenshots && defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots" && killall SystemUIServer` | Undo: delete key. |
+
+## Dock and desktop
+
+| Problem | Do | Notes |
+|---|---|---|
+| "The Dock is cluttered" | `brew install dockutil`, backup with `defaults export com.apple.dock`, `dockutil --remove all --no-restart`, add their chosen apps, `killall Dock`. `defaults write com.apple.dock show-recents -bool false` | Ask which apps; "radical" means about 7. Small spacers: `dockutil --add '' --type small-spacer --section apps`. |
+| "Dock too big / small" | `defaults write com.apple.dock tilesize -int 54` | Default 48. 40 felt too small for one user. |
+| "Desktop full of icons and widgets" | `defaults write com.apple.WindowManager StandardHideDesktopIcons -bool true`, `StandardHideWidgets -bool true` | Warn if they store files on the desktop. Move screenshots too. |
+| "Clicking the wallpaper hides all my windows" | `defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false` | Sonoma and later, not yet tested on Tahoe. |
+| "Quick Note pops up in the corner" | `defaults write com.apple.dock wvous-br-corner -int 1; killall Dock` | 1 = no action. |
+
+## Look
+
+| Want | Do | Notes |
+|---|---|---|
+| Dark icons | `defaults write -g AppleIconAppearanceTheme -string RegularDark; killall Dock` | Tahoe. Alternatives ClearDark, TintedDark. If it does not apply, System Settings, Appearance. |
+| Yellow folders like Windows | `defaults write -g AppleIconAppearanceTintColor -string Yellow` | Tahoe. Found via defaults diff; may need Finder relaunch. |
+
+## Animations (only the slow ones)
+
+| Animation | Do | Undo |
+|---|---|---|
+| Window open zoom | `defaults write -g NSAutomaticWindowAnimationsEnabled -bool false` | delete |
+| Sheets / dialogs | `defaults write -g NSWindowResizeTime -float 0.1` | delete |
+| Quick Look | `defaults write -g QLPanelAnimationDuration -float 0` | delete |
+| Mission Control | `defaults write com.apple.dock expose-animation-duration -float 0.15` | delete (unverified on Tahoe) |
+| Minimize | `defaults write com.apple.dock mineffect -string scale` | delete |
+| Finder info windows | `defaults write com.apple.finder DisableAllAnimations -bool true` | delete |
+
+Switching desktops (Spaces) cannot be sped up on Tahoe. Reduce Motion (Accessibility) turns the slide into a fade, which some find faster.

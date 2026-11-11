@@ -1,0 +1,19 @@
+{
+  "name": "hello-mac",
+  "owner": {
+    "name": "Shisir Rijal",
+    "url": "https://github.com/Shisir-Rijal"
+  },
+  "metadata": {
+    "description": "Set up a brand new Mac by just talking to Claude.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "hello-mac",
+      "description": "Set up a brand new Mac by just talking to Claude. Dev environment, apps and Windows-switcher fixes, one yes or no at a time.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}
