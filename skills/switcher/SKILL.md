@@ -9,11 +9,12 @@ Someone finds macOS frustrating. Your job is to find out what actually bothers *
 
 ## Flow
 
-1. **Listen first.** If they named a problem, start there. If they want "the switcher pack", offer the menu from `references/tweaks.md` grouped by area (input, windows, Finder, screenshots, Dock and desktop, look, animations) via AskUserQuestion. Describe each option by the problem it solves, not by the setting name.
+1. **Listen first.** If they named a problem, start there with the matching entry in `references/tweaks.md`.
+   If they just switched from Windows or want "everything", offer the **Windows packs** from `references/packs.md` via AskUserQuestion (multiSelect), exactly like the dev setup offers its parts: Explorer pack first and marked Recommended, then Windows, Input, Screenshot and Calm packs. After they pick packs, show the items inside each pack and let them untick what they don't want. Describe everything by the problem it solves, not by the setting name.
 2. **Explain when it helps.** Some things are not bugs, just different. Example: apps remember their window size, so "maximize once" fixes "windows open too small" for most apps; the green button is a separate fullscreen space, not Windows-style maximize. Say it briefly, then offer the fix anyway.
 3. **Back up before changing anything**: `scripts/backup.sh` exports every defaults domain you are about to touch into `~/.hello-mac/backups/<timestamp>/`.
-4. **Apply** the chosen tweaks from `references/tweaks.md`. Restart only what is needed (`killall Dock`, `killall Finder`, `killall SystemUIServer`).
-5. **Write an undo script** for every change to `~/.hello-mac/undo-<area>.sh` and tell them it exists.
+4. **Apply** every `defaults` change through `scripts/set.sh <pack> <domain> <key> <type> <value>`. It records the exact previous value in `~/.hello-mac/undo-<pack>.sh`, so undo is always precise. Restart only what is needed (`killall Dock`, `killall Finder`, `killall SystemUIServer`) once per pack.
+5. **Tell them about undo**: one line, e.g. "Changed your mind? Run `~/.hello-mac/undo-explorer.sh`." For the Explorer pack, end with the Explorer to Finder cheat sheet; knowing that Enter renames and Cmd+O opens removes more pain than any setting.
 6. **Hand off** where macOS needs a human (permissions for AltTab or DockDoor, settings only apps can change). Use the setup skill's hand-off pattern.
 7. **Check back.** Ask how it feels. Taste is trial and error: if something feels wrong, roll back that one thing.
 

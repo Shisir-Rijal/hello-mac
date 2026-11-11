@@ -24,6 +24,7 @@ I'm a CS and design student who just switched from Windows. I set up my own Mac 
 |---|---|
 | *"Set up my Mac for coding"* | Command Line Tools, Homebrew, git, GitHub login, SSH key, signed commits, Node, Python, modern CLI tools, editor, terminal, Docker. You pick, Claude installs and verifies. |
 | *"Install Figma and Blender"* | Finds the right app, installs it, walks you through the permission popups. Works for designers, students, anyone. |
+| *"I just switched from Windows"* | The Windows packs, ticked like a menu. **Explorer pack** first (list view, path bar, file extensions, folders on top, search in current folder, a big Save dialog, no `.DS_Store` junk on USB sticks, plus a cheat sheet), then Windows, Input, Screenshot and Calm packs. One undo file per pack. |
 | *"On Windows I could Alt+Tab between windows"* | Fixes the stuff that drives switchers crazy: window switching, Dock previews, screenshots like Win+Shift+S, Finder like Explorer, a clean Dock, snappier animations. Every change has an undo. |
 
 ## Install
