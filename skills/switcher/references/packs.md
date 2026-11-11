@@ -16,7 +16,7 @@ Apply every `defaults` change through `scripts/set.sh <pack> ...` so an exact un
 | Folders on top, like Explorer | `com.apple.finder _FXSortFoldersFirst -bool true`, `com.apple.finder _FXSortFoldersFirstOnDesktop -bool true` |
 | File extensions always visible, no nag when renaming | `-g AppleShowAllExtensions -bool true`, `com.apple.finder FXEnableExtensionChangeWarning -bool false` |
 | New window opens your home folder, not "Recents" | `com.apple.finder NewWindowTarget -string PfHm` |
-| Search looks in the current folder, not the whole Mac | `com.apple.finder FXDefaultSearchScope -string SCcf` |
+| Optional, off by default: search looks in the current folder first | `com.apple.finder FXDefaultSearchScope -string SCcf`. Only offer if they complain about search. Mac search is good, and this just hides the "This Mac" scope one click away without solving a real pain. (Feedback from a real switcher.) |
 | Full path in the window title | `com.apple.finder _FXShowPosixPathInTitle -bool true` |
 | Big Save dialog by default (folder tree, not the tiny one) | `-g NSNavPanelExpandedStateForSaveMode -bool true`, `-g NSNavPanelExpandedStateForSaveMode2 -bool true` |
 | No `.DS_Store` junk on USB sticks and network drives (Windows PCs see those files) | `com.apple.desktopservices DSDontWriteUSBStores -bool true`, `com.apple.desktopservices DSDontWriteNetworkStores -bool true` |
