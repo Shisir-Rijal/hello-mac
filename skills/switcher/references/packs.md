@@ -69,6 +69,7 @@ Permissions hand-offs: see install-app notes.
 "Less noise."
 - Clean Dock (ask which apps, about 7), no recent apps
 - No desktop icons and widgets (warn if they keep files there). Needs `killall WindowManager` to take effect
-- Clicking the wallpaper no longer hides all windows; instead a hot corner (top right) shows the desktop
+- Clicking the wallpaper no longer hides all windows
+- Optional, ask: a hot corner to show the desktop instantly ("boss key"). Ask which corner, or none. Don't assume one person's choice fits everyone.
 - No Quick Note hot corner
 - Shorter animations (only the slow ones, see tweaks.md)
