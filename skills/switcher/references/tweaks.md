@@ -41,8 +41,9 @@ Grouped by the problem people describe. "Verified" means tested on macOS 26 (Tah
 |---|---|---|
 | "The Dock is cluttered" | `brew install dockutil`, backup with `defaults export com.apple.dock`, `dockutil --remove all --no-restart`, add their chosen apps, `killall Dock`. `defaults write com.apple.dock show-recents -bool false` | Ask which apps; "radical" means about 7. Small spacers: `dockutil --add '' --type small-spacer --section apps`. |
 | "Dock too big / small" | `defaults write com.apple.dock tilesize -int 54` | Default 48. 40 felt too small for one user. |
-| "Desktop full of icons and widgets" | `defaults write com.apple.WindowManager StandardHideDesktopIcons -bool true`, `StandardHideWidgets -bool true` | Warn if they store files on the desktop. Move screenshots too. |
-| "Clicking the wallpaper hides all my windows" | `defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false` | Sonoma and later, not yet tested on Tahoe. |
+| "Desktop full of icons and widgets" | `defaults write com.apple.WindowManager StandardHideDesktopIcons -bool true`, `StandardHideWidgets -bool true`, then **`killall WindowManager`** | Without restarting WindowManager nothing changes (a real user found their desktop still full two days later). Warn if they store files on the desktop. Move screenshots too. Verified. |
+| "Clicking the wallpaper hides all my windows" | `defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false; killall WindowManager` | Pair it with a hot corner so they still have a fast way to clear the screen. Verified. |
+| "I need to hide everything fast" (boss key) | Hot corner: `defaults write com.apple.dock wvous-tr-corner -int 4; defaults write com.apple.dock wvous-tr-modifier -int 0; killall Dock` | 4 = Desktop. Corners: tl, tr, bl, br. Other values: 2 Mission Control, 5 screen saver, 10 sleep display, 13 lock screen, 14 Quick Note. |
 | "Quick Note pops up in the corner" | `defaults write com.apple.dock wvous-br-corner -int 1; killall Dock` | 1 = no action. |
 
 ## Look
