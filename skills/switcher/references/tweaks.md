@@ -51,6 +51,8 @@ Grouped by the problem people describe. "Verified" means tested on macOS 26 (Tah
 | Want | Do | Notes |
 |---|---|---|
 | Dark icons | `defaults write -g AppleIconAppearanceTheme -string RegularDark; killall Dock` | Tahoe. Alternatives ClearDark, TintedDark. If it does not apply, System Settings, Appearance. |
+| Dock and menu bar look the same over every app (Liquid Glass "Tinted") | `defaults write -g NSGlassDiffusionSetting -int 1` | Tahoe 26.1+. Found via defaults diff; may need logout or set it in Appearance settings. 0 = Clear. |
+| "There is an ugly dark strip under my windows" | Usually the wallpaper showing between maximized windows and the Dock. Fix: Dock auto-hide, instant: `com.apple.dock autohide -bool true`, `autohide-delay -float 0`, `autohide-time-modifier -float 0.25`; `killall Dock` | Then windows reach the bottom edge. Ask first; some people want the Dock always visible. |
 | Yellow folders like Windows | `defaults write -g AppleIconAppearanceTintColor -string Yellow` | Tahoe. Found via defaults diff; may need Finder relaunch. |
 
 ## Animations (only the slow ones)
