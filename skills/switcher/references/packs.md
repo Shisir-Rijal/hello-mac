@@ -47,6 +47,7 @@ Finish with `killall Finder`, then show the cheat sheet below. It removes more p
 "Switching and arranging windows like on Windows."
 - AltTab (Option+Tab shows every window with previews)
 - DockDoor (hover a Dock icon to see its windows, like the taskbar)
+- Optional, ask: click the Dock icon of the app in front to put it away, click again to bring it back, like the Windows taskbar. Needs DockDoor: `set.sh windows com.ethanbills.DockDoor shouldHideOnDockItemClick -bool true`, then `killall DockDoor; open -a DockDoor`. Ask whether it should **hide** the app (all windows vanish at once) or **minimize** its windows into the Dock (closest to Windows). The choice lives in DockDoor's settings (Dock click action); hand that click to the user. Verified on DockDoor 1.42.4.
 - Double click title bar fills the screen: `-g AppleActionOnDoubleClick -string Fill`
 - Rectangle (Ctrl+Option+Enter maximize, Ctrl+Option+Arrows snap)
 Permissions hand-offs: see install-app notes.

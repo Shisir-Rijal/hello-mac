@@ -15,6 +15,7 @@ Grouped by the problem people describe. "Verified" means tested on macOS 26 (Tah
 |---|---|---|---|
 | "Alt+Tab shows apps, not windows" | AltTab (`alt-tab`), Option+Tab | uninstall | Permissions + onboarding fix, see install-app notes. |
 | "I want taskbar-like previews" | DockDoor (`dockdoor`) | uninstall | Needs Screen Recording. |
+| "Clicking the app in the Dock doesn't minimize it like the taskbar" | Needs DockDoor: `defaults write com.ethanbills.DockDoor shouldHideOnDockItemClick -bool true`, restart DockDoor. Ask: hide or minimize (DockDoor settings, Dock click action) | `defaults delete com.ethanbills.DockDoor shouldHideOnDockItemClick` | Verified on DockDoor 1.42.4. Without tools: Cmd+H hides, Cmd+M minimizes, Option+click another Dock icon hides the current app. |
 | "Double click on title bar minimizes" | `defaults write -g AppleActionOnDoubleClick -string Fill` | `defaults delete -g AppleActionOnDoubleClick` | Verified. |
 | "Windows open too small" | Explain: apps remember size, maximize once. Shortcut via Rectangle Ctrl+Option+Enter or double click title bar | | Auto-maximize every window needs Hammerspoon; only if they insist. |
 | "Snap windows like Win+Arrow" | Built in: Fn+Ctrl+Arrows, or Rectangle | | Don't remap to Option+Arrows (breaks word jumping). |
