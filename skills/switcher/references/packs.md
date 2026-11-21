@@ -56,7 +56,8 @@ Permissions hand-offs: see install-app notes.
 
 "Clicking feels natural."
 - Tap to click, two-finger tap is right click anywhere
-- Light click pressure
+- Light click pressure (`FirstClickThreshold 0` only; lowering `SecondClickThreshold` makes every press a Force Click, which breaks dragging and opens the dictionary)
+- Optional, ask: Force Click off, if they never use it (see tweaks.md)
 - Optional: LinearMouse if they use a mouse with a scroll wheel
 
 ## 4. Screenshot pack
