@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-02)
+
+First public release.
 
 - First draft: setup, install-app and switcher skills.
 - Windows pack: optional "click the Dock icon to put the app away", like the taskbar (via DockDoor, user picks hide or minimize).
